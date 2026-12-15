@@ -1,2 +1,2 @@
-# sabscnote
+# subscnote
 今使っているサブスクを一目でわかりやすく
