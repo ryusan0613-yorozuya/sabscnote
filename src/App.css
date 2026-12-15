@@ -1,0 +1,356 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #101010;
+  color: #f5f5f5;
+  font-family: Arial, "Noto Sans JP", sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* サイドバー */
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: #181818;
+  border-right: 1px solid #303030;
+  padding: 30px 20px;
+  position: relative;
+}
+
+.sidebar h2 {
+  font-size: 23px;
+  margin: 0 0 55px;
+}
+
+.sidebar h2 span {
+  color: #999;
+}
+
+.menu-label,
+.muted {
+  color: #777;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.menu {
+  padding: 14px;
+  margin: 8px 0;
+  border-radius: 9px;
+  color: #aaa;
+}
+
+.menu.active {
+  background: #303030;
+  color: white;
+}
+
+.sidebar-bottom {
+  position: absolute;
+  bottom: 20px;
+  color: #666;
+  font-size: 12px;
+}
+
+/* メイン画面 */
+.content {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  padding: 45px;
+  margin: 0 auto;
+}
+
+header,
+.list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+header h1 {
+  margin: 8px 0 35px;
+  font-size: 28px;
+}
+
+.user-icon {
+  background: #333;
+  padding: 12px 15px;
+  border-radius: 50%;
+}
+
+/* 集計カード */
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.summary-card {
+  background: #1c1c1c;
+  border: 1px solid #333;
+  border-radius: 13px;
+  padding: 23px;
+  min-width: 0;
+}
+
+.summary-card p {
+  color: #aaa;
+  font-size: 13px;
+}
+
+.summary-card h2 {
+  font-size: 27px;
+  margin: 20px 0 10px;
+  overflow-wrap: anywhere;
+}
+
+.summary-card h2 small {
+  font-size: 14px;
+}
+
+.summary-card span {
+  color: #777;
+  font-size: 12px;
+}
+
+/* サブスク一覧 */
+.list-section {
+  margin-top: 45px;
+  background: #1c1c1c;
+  border: 1px solid #333;
+  border-radius: 13px;
+  padding: 25px;
+}
+
+.list-heading h2 {
+  font-size: 20px;
+}
+
+.list-heading button,
+.add-form button[type="submit"] {
+  background: #eee;
+  color: #111;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-weight: bold;
+}
+
+.service {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 0;
+  border-top: 1px solid #333;
+}
+
+.service-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  background: #333;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.service-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.service-info span {
+  color: #999;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.price {
+  white-space: nowrap;
+}
+
+.delete {
+  background: transparent;
+  border: 1px solid #555;
+  color: #aaa;
+  padding: 7px 12px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.delete:hover {
+  background: #333;
+  color: white;
+}
+
+/* 登録・編集フォーム */
+.add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 0;
+  border-bottom: 1px solid #333;
+  margin-bottom: 15px;
+}
+
+.add-form h3 {
+  margin: 0 0 10px;
+}
+
+.add-form label {
+  color: #aaa;
+  font-size: 13px;
+}
+
+.add-form input,
+.add-form select {
+  width: 100%;
+  background: #292929;
+  border: 1px solid #444;
+  color: white;
+  border-radius: 8px;
+  padding: 12px;
+  outline: none;
+}
+
+.add-form input:focus,
+.add-form select:focus {
+  border-color: #aaa;
+}
+
+.add-form button {
+  margin-top: 5px;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.add-form button[type="button"] {
+  background: transparent;
+  color: #aaa;
+  border: 1px solid #555;
+}
+
+.empty {
+  color: #888;
+  padding: 20px 0;
+}
+
+/* タブレット */
+@media (max-width: 900px) {
+  .sidebar {
+    width: 190px;
+    padding: 25px 15px;
+  }
+
+  .content {
+    padding: 30px 22px;
+  }
+
+  .summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* スマホ */
+@media (max-width: 600px) {
+  .sidebar {
+    display: none;
+  }
+
+  .content {
+    padding: 22px 15px;
+  }
+
+  header h1 {
+    font-size: 23px;
+    margin-bottom: 25px;
+  }
+
+  .summary {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .summary-card {
+    padding: 18px;
+  }
+
+  .summary-card h2 {
+    font-size: 25px;
+    margin: 12px 0 7px;
+  }
+
+  .list-section {
+    margin-top: 25px;
+    padding: 16px;
+  }
+
+  .list-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .list-heading button {
+    width: 100%;
+  }
+
+  .service {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 16px 0;
+  }
+
+  .service-icon {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .service-info {
+    grid-row: 1;
+    grid-column: 2 / 4;
+  }
+
+  .price {
+    grid-row: 2;
+    grid-column: 1 / 2;
+    font-size: 14px;
+  }
+
+  .service .delete {
+    grid-row: 2;
+    grid-column: auto;
+  }
+
+  .service .delete:first-of-type {
+    grid-column: 2;
+  }
+
+  .service .delete:last-of-type {
+    grid-column: 3;
+  }
+}
