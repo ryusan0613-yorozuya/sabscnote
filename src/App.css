@@ -52,15 +52,30 @@ button {
 }
 
 .menu {
+  display: block;
+  width: 100%;
+  text-align: left;
   padding: 14px;
   margin: 8px 0;
+  border: none;
   border-radius: 9px;
+  background: transparent;
   color: #aaa;
+  transition: background 0.2s, color 0.2s;
+}
+
+.menu:hover {
+  background: #252525;
+  color: white;
 }
 
 .menu.active {
   background: #303030;
   color: white;
+}
+
+.menu span {
+  margin-right: 5px;
 }
 
 .sidebar-bottom {
@@ -75,6 +90,7 @@ button {
   flex: 1;
   width: 100%;
   max-width: 1200px;
+  min-width: 0;
   padding: 45px;
   margin: 0 auto;
 }
@@ -156,6 +172,11 @@ header h1 {
   font-weight: bold;
 }
 
+.list-heading button:hover,
+.add-form button[type="submit"]:hover {
+  background: #ccc;
+}
+
 .service {
   display: flex;
   align-items: center;
@@ -207,6 +228,11 @@ header h1 {
   color: white;
 }
 
+.empty {
+  color: #888;
+  padding: 20px 0;
+}
+
 /* 登録・編集フォーム */
 .add-form {
   display: flex;
@@ -254,9 +280,191 @@ header h1 {
   border: 1px solid #555;
 }
 
-.empty {
-  color: #888;
-  padding: 20px 0;
+/* 支払いカレンダー */
+.calendar-section {
+  overflow: hidden;
+}
+
+.calendar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.calendar-top h2 {
+  margin-top: 8px;
+}
+
+.calendar-month-total {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: #292929;
+  border: 1px solid #444;
+  border-radius: 10px;
+  padding: 13px 18px;
+}
+
+.calendar-month-total span {
+  color: #aaa;
+  font-size: 12px;
+}
+
+.calendar-month-total strong {
+  font-size: 21px;
+}
+
+.calendar-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 30px 0 20px;
+}
+
+.calendar-controls h2 {
+  font-size: 21px;
+  min-width: 150px;
+  text-align: center;
+}
+
+.calendar-controls button {
+  background: #292929;
+  color: #eee;
+  border: 1px solid #444;
+  border-radius: 8px;
+  min-width: 38px;
+  height: 38px;
+  font-size: 22px;
+}
+
+.calendar-controls button:hover {
+  background: #3a3a3a;
+}
+
+.calendar-controls .today-button {
+  font-size: 13px;
+  padding: 0 12px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 1px solid #3a3a3a;
+  border-left: 1px solid #3a3a3a;
+}
+
+.calendar-weekday {
+  text-align: center;
+  padding: 12px 3px;
+  background: #252525;
+  border-right: 1px solid #3a3a3a;
+  border-bottom: 1px solid #3a3a3a;
+  color: #bbb;
+  font-size: 13px;
+}
+
+.weekday-0 {
+  color: #e58b8b;
+}
+
+.weekday-6 {
+  color: #8bb5e5;
+}
+
+.calendar-day {
+  position: relative;
+  min-width: 0;
+  min-height: 105px;
+  padding: 8px 6px;
+  background: #1c1c1c;
+  color: #eee;
+  text-align: left;
+  border: none;
+  border-right: 1px solid #3a3a3a;
+  border-bottom: 1px solid #3a3a3a;
+}
+
+.calendar-day:hover {
+  background: #292929;
+}
+
+.calendar-day.outside {
+  color: #555;
+  background: #171717;
+}
+
+.calendar-day.selected {
+  background: #303b4b;
+  outline: 2px solid #8299b7;
+  outline-offset: -2px;
+}
+
+.calendar-date {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.calendar-events {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.calendar-event {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background: #454545;
+  color: #fff;
+  border-radius: 4px;
+  padding: 3px 4px;
+  font-size: 10px;
+}
+
+.calendar-more {
+  color: #aaa;
+  font-size: 10px;
+}
+
+.calendar-dot {
+  display: none;
+}
+
+/* 選択日の支払い予定 */
+.selected-payments {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #383838;
+}
+
+.selected-payments h3 {
+  font-size: 18px;
+  margin: 10px 0 15px;
+}
+
+.selected-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #383838;
+  padding-top: 17px;
+  margin-top: 10px;
+  color: #aaa;
+}
+
+.selected-total strong {
+  color: white;
+  font-size: 20px;
+}
+
+/* スマホ用メニュー */
+.mobile-nav {
+  display: none;
 }
 
 /* タブレット */
@@ -273,6 +481,10 @@ header h1 {
   .summary {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .calendar-day {
+    min-height: 90px;
+  }
 }
 
 /* スマホ */
@@ -282,7 +494,7 @@ header h1 {
   }
 
   .content {
-    padding: 22px 15px;
+    padding: 22px 15px 100px;
   }
 
   header h1 {
@@ -337,13 +549,12 @@ header h1 {
 
   .price {
     grid-row: 2;
-    grid-column: 1 / 2;
+    grid-column: 1;
     font-size: 14px;
   }
 
   .service .delete {
     grid-row: 2;
-    grid-column: auto;
   }
 
   .service .delete:first-of-type {
@@ -352,5 +563,72 @@ header h1 {
 
   .service .delete:last-of-type {
     grid-column: 3;
+  }
+
+  .calendar-top {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .calendar-month-total {
+    width: 100%;
+  }
+
+  .calendar-controls {
+    gap: 8px;
+    margin: 22px 0 15px;
+  }
+
+  .calendar-controls h2 {
+    font-size: 17px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .calendar-day {
+    min-height: 66px;
+    padding: 5px 3px;
+  }
+
+  .calendar-date {
+    font-size: 11px;
+    margin-bottom: 4px;
+  }
+
+  .calendar-event {
+    font-size: 8px;
+    padding: 3px 2px;
+  }
+
+  .calendar-more {
+    font-size: 8px;
+  }
+
+  /* 画面下部のメニュー */
+  .mobile-nav {
+    display: flex;
+    position: fixed;
+    z-index: 100;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #181818;
+    border-top: 1px solid #333;
+    padding: 8px 5px calc(8px + env(safe-area-inset-bottom));
+    gap: 3px;
+  }
+
+  .mobile-nav .menu {
+    flex: 1;
+    width: auto;
+    text-align: center;
+    font-size: 11px;
+    padding: 12px 2px;
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  .mobile-nav .menu span {
+    margin-right: 2px;
   }
 }
