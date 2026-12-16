@@ -168,6 +168,17 @@ function Landing({ onStart, onPrivacy, onTerms }) {
           >
             利用規約
           </button>
+
+          <a
+            href="mailto:support.subscnote@gmail.com"
+            style={{
+              color: '#aaa',
+              textDecoration: 'underline',
+              fontSize: '13px'
+            }}
+          >
+            お問い合わせ
+          </a>
         </div>
       </footer>
     </div>

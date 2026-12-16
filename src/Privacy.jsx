@@ -81,8 +81,17 @@ function Privacy({ onBack }) {
 
         <h2>8. お問い合わせ</h2>
         <p>
-          本ポリシーに関するお問い合わせは、本サービスのお問い合わせ窓口まで
+          本ポリシーに関するお問い合わせは、以下のメールアドレスまで
           お願いします。
+        </p>
+
+        <p>
+          <a
+            href="mailto:support.subscnote@gmail.com"
+            style={{ color: '#aaa', textDecoration: 'underline' }}
+          >
+            support.subscnote@gmail.com
+          </a>
         </p>
 
         <p style={{ color: '#777', marginTop: '50px' }}>

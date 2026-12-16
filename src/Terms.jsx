@@ -90,6 +90,21 @@ function Terms({ onBack }) {
           変更後の規約は、本ページに掲載した時点から適用されます。
         </p>
 
+        <h2>第8条 お問い合わせ</h2>
+        <p style={{ lineHeight: 1.9, color: '#ccc' }}>
+          本規約に関するお問い合わせは、以下のメールアドレスまで
+          お願いします。
+        </p>
+
+        <p>
+          <a
+            href="mailto:support.subscnote@gmail.com"
+            style={{ color: '#aaa', textDecoration: 'underline' }}
+          >
+            support.subscnote@gmail.com
+          </a>
+        </p>
+
         <p style={{
           marginTop: '50px',
           color: '#888',
