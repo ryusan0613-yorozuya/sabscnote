@@ -5,11 +5,7 @@ import Landing from './Landing'
 import Privacy from './Privacy'
 import Terms from './Terms'
 
-const initialData = [
-  { id: 1, name: 'Netflix', price: 1490, cycle: 'monthly', paymentDay: 15, paymentMonth: 1 },
-  { id: 2, name: 'Spotify', price: 980, cycle: 'monthly', paymentDay: 20, paymentMonth: 1 },
-  { id: 3, name: 'Amazon Prime', price: 5900, cycle: 'yearly', paymentDay: 1, paymentMonth: 1 },
-]
+const initialData = []
 
 const monthNames = [
   '1月', '2月', '3月', '4月', '5月', '6月',
