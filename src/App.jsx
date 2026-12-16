@@ -1,6 +1,9 @@
 
 import { useEffect, useState } from 'react'
 import './App.css'
+import Landing from './Landing'
+import Privacy from './Privacy'
+import Terms from './Terms'
 
 const initialData = [
   { id: 1, name: 'Netflix', price: 1490, cycle: 'monthly', paymentDay: 15, paymentMonth: 1 },
@@ -21,6 +24,10 @@ function dateKey(date) {
 }
 
 function App() {
+  const [showApp, setShowApp] = useState(false)
+  const [showPrivacy, setShowPrivacy] = useState(false)
+  const [showTerms, setShowTerms] = useState(false)
+
   const [subscriptions, setSubscriptions] = useState(() => {
     try {
       const saved = localStorage.getItem('subscnote-data')
@@ -196,6 +203,24 @@ function App() {
         0
       )
     }, 0)
+
+  if (showPrivacy) {
+    return <Privacy onBack={() => setShowPrivacy(false)} />
+  }
+
+  if (showTerms) {
+    return <Terms onBack={() => setShowTerms(false)} />
+  }
+
+  if (!showApp) {
+    return (
+      <Landing
+        onStart={() => setShowApp(true)}
+        onPrivacy={() => setShowPrivacy(true)}
+        onTerms={() => setShowTerms(true)}
+      />
+    )
+  }
 
   return (
     <main className="app">
@@ -466,7 +491,7 @@ function App() {
                 </div>
               ))}
 
-              {calendarCells.map((date, index) => {
+              {calendarCells.map(date => {
                 const inMonth =
                   date.getMonth() === calendarMonth.getMonth() &&
                   date.getFullYear() === calendarMonth.getFullYear()
